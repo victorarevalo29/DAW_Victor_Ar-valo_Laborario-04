@@ -1,0 +1,69 @@
+@model ManufacturingProcess
+
+@{
+    ViewData["Title"] = "Detalle del Proceso";
+}
+
+<h1>Detalle del Proceso de Fabricación</h1>
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Name)</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Description)</dt>
+        <dd class="col-sm-9">@(Model.Description ?? "—")</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.EstimatedDurationDays)</dt>
+        <dd class="col-sm-9">@Model.EstimatedDurationDays días</dd>
+    </dl>
+</div>
+
+@if (Model.OrderProcesses != null && Model.OrderProcesses.Count > 0)
+{
+    <h4>Órdenes que utilizan este proceso</h4>
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Orden</th>
+                <th>Producto</th>
+                <th>Estado</th>
+                <th>Completado en esta orden</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var op in Model.OrderProcesses)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="ProductionOrders" asp-action="Details" asp-route-id="@op.ProductionOrderId">
+                            @op.ProductionOrder.OrderNumber
+                        </a>
+                    </td>
+                    <td>@op.ProductionOrder.ProductName</td>
+                    <td>@op.ProductionOrder.Status</td>
+                    <td>
+                        @if (op.IsCompleted)
+                        {
+                            <span class="badge bg-success">Completado</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Pendiente</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Este proceso no está asociado a ninguna orden.</div>
+}
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver a la Lista</a>
+</div>

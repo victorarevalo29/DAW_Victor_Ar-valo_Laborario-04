@@ -1,0 +1,37 @@
+@model ProductionOrder
+
+@{
+    ViewData["Title"] = "Eliminar Orden";
+}
+
+<h1>Eliminar Orden de Producción</h1>
+<h3>¿Está seguro de eliminar esta orden?</h3>
+<hr />
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.OrderNumber)</dt>
+        <dd class="col-sm-9">@Model.OrderNumber</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ProductName)</dt>
+        <dd class="col-sm-9">@Model.ProductName</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Quantity)</dt>
+        <dd class="col-sm-9">@Model.Quantity</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.StartDate)</dt>
+        <dd class="col-sm-9">@Model.StartDate.ToShortDateString()</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Status)</dt>
+        <dd class="col-sm-9">@Model.Status</dd>
+
+        <dt class="col-sm-3">Procesos Asociados</dt>
+        <dd class="col-sm-9">@Model.OrderProcesses.Count</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

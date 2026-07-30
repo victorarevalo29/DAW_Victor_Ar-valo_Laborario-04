@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <h1 class="display-4 mt-4">Bienvenido a Calzado Innovador S.A.</h1>
+    <p class="lead">Sistema de Gestión de Órdenes de Producción</p>
+    <hr class="my-4" />
+    <div class="row mt-5">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Órdenes de Producción</h5>
+                    <p class="card-text">Administre las órdenes de producción, asocie procesos y controle el estado de avance.</p>
+                    <a asp-controller="ProductionOrders" asp-action="Index" class="btn btn-primary">Ir a Órdenes</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Procesos de Fabricación</h5>
+                    <p class="card-text">Gestione los procesos de fabricación como corte, costura, ensamblado, control de calidad y empaque.</p>
+                    <a asp-controller="ManufacturingProcesses" asp-action="Index" class="btn btn-primary">Ir a Procesos</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

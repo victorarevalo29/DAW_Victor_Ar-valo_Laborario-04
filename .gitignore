@@ -1,0 +1,19 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+*.userprefs
+
+## Visual Studio
+.vs/
+*.csproj.user
+
+## SQLite
+*.db
+
+## IDE
+.idea/
+*.swp
+.DS_Store

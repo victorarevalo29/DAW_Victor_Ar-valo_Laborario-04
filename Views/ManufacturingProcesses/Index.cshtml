@@ -1,0 +1,47 @@
+@model IEnumerable<ManufacturingProcess>
+
+@{
+    ViewData["Title"] = "Procesos de Fabricación";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Procesos de Fabricación</h1>
+    <a asp-action="Create" class="btn btn-primary">Nuevo Proceso</a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Name)</th>
+            <th>@Html.DisplayNameFor(m => m.Description)</th>
+            <th>@Html.DisplayNameFor(m => m.EstimatedDurationDays)</th>
+            <th>Órdenes Asociadas</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var orderCount = item.OrderProcesses?.Count ?? 0;
+            <tr>
+                <td>@item.Name</td>
+                <td>@(item.Description ?? "—")</td>
+                <td>@item.EstimatedDurationDays días</td>
+                <td>@orderCount</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Detalle</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
